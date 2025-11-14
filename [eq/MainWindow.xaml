@@ -1,0 +1,123 @@
+﻿<Window x:Class="GraphicEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Graphic Editor" Height="800" Width="1200">
+    <DockPanel>
+        <!-- Menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Новый" Click="NewProject_Click"/>
+                <MenuItem Header="Открыть" Click="OpenProject_Click"/>
+                <MenuItem Header="Сохранить" Click="SaveProject_Click"/>
+                <Separator/>
+                <MenuItem Header="Экспорт в PNG" Click="ExportToPng_Click"/>
+                <MenuItem Header="Экспорт в JPEG" Click="ExportToJpeg_Click"/>
+                <Separator/>
+                <MenuItem Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Правка">
+                <MenuItem Header="Отменить" Click="Undo_Click"/>
+                <MenuItem Header="Повторить" Click="Redo_Click"/>
+                <Separator/>
+                <MenuItem Header="Удалить" Click="Delete_Click"/>
+            </MenuItem>
+            <MenuItem Header="Вид">
+                <MenuItem Header="Панель инструментов" IsCheckable="True" IsChecked="True"/>
+                <MenuItem Header="Палитра цветов" IsCheckable="True" IsChecked="True"/>
+            </MenuItem>
+            <MenuItem Header="Инструменты">
+                <MenuItem Header="Курсор" Click="SelectTool_Click"/>
+                <MenuItem Header="Линия" Click="LineTool_Click"/>
+                <MenuItem Header="Прямоугольник" Click="RectangleTool_Click"/>
+                <MenuItem Header="Эллипс" Click="EllipseTool_Click"/>
+                <MenuItem Header="Треугольник" Click="TriangleTool_Click"/>
+                <MenuItem Header="Текст" Click="TextTool_Click"/>
+                <MenuItem Header="Заливка" Click="FillTool_Click"/>
+                <MenuItem Header="Кривая" Click="CurveTool_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Toolbar -->
+        <ToolBar DockPanel.Dock="Top">
+            <Button Content="↖" ToolTip="Курсор" Click="SelectTool_Click"/>
+            <Separator/>
+            <Button Content="/" ToolTip="Линия" Click="LineTool_Click"/>
+            <Button Content="□" ToolTip="Прямоугольник" Click="RectangleTool_Click"/>
+            <Button Content="○" ToolTip="Эллипс" Click="EllipseTool_Click"/>
+            <Button Content="△" ToolTip="Треугольник" Click="TriangleTool_Click"/>
+            <Button Content="T" ToolTip="Текст" Click="TextTool_Click"/>
+            <Button Content="Заливка" ToolTip="Заливка" Click="FillTool_Click"/>
+            <Button Content="~" ToolTip="Кривая" Click="CurveTool_Click"/>
+            <Separator/>
+            <Button Content="↑" ToolTip="На передний план" Click="BringToFront_Click"/>
+            <Button Content="↓" ToolTip="На задний план" Click="SendToBack_Click"/>
+            <Button Content="⟳" ToolTip="Повернуть" Click="Rotate_Click"/>
+        </ToolBar>
+
+        <!-- Main Content -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tools Panel -->
+            <StackPanel Grid.Column="0" Background="LightGray" Margin="5">
+                <GroupBox Header="Инструменты" Margin="5">
+                    <StackPanel>
+                        <RadioButton Content="Курсор" GroupName="Tools" Checked="SelectTool_Checked"/>
+                        <RadioButton Content="Линия" GroupName="Tools" Checked="LineTool_Checked"/>
+                        <RadioButton Content="Прямоугольник" GroupName="Tools" Checked="RectangleTool_Checked"/>
+                        <RadioButton Content="Эллипс" GroupName="Tools" Checked="EllipseTool_Checked"/>
+                        <RadioButton Content="Треугольник" GroupName="Tools" Checked="TriangleTool_Checked"/>
+                        <RadioButton Content="Текст" GroupName="Tools" Checked="TextTool_Checked"/>
+                        <RadioButton Content="Заливка" GroupName="Tools" Checked="FillTool_Checked"/>
+                        <RadioButton Content="Кривая" GroupName="Tools" Checked="CurveTool_Checked"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Свойства" Margin="5" Name="PropertiesPanel">
+                    <StackPanel>
+                        <TextBlock Text="Цвет обводки:"/>
+                        <ComboBox Name="StrokeColorCombo" SelectionChanged="StrokeColor_Changed"/>
+                        <TextBlock Text="Цвет заливки:"/>
+                        <ComboBox Name="FillColorCombo" SelectionChanged="FillColor_Changed"/>
+                        <TextBlock Text="Толщина линии:"/>
+                        <Slider Name="StrokeThicknessSlider" Minimum="1" Maximum="10" ValueChanged="StrokeThickness_Changed"/>
+                        <CheckBox Content="Заливка" Name="FillCheckBox" Checked="Fill_Changed" Unchecked="Fill_Changed"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+
+            <!-- Drawing Area -->
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
+                <Canvas Name="DrawingCanvas" Background="White" 
+                        MouseDown="Canvas_MouseDown"
+                        MouseMove="Canvas_MouseMove"
+                        MouseUp="Canvas_MouseUp"
+                        MouseLeave="Canvas_MouseLeave"/>
+            </Border>
+
+            <!-- Color Palette -->
+            <StackPanel Grid.Column="2" Background="LightGray" Margin="5">
+                <GroupBox Header="Палитра цветов">
+                    <WrapPanel>
+                        <Rectangle Width="20" Height="20" Fill="Black" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Red" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Green" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Blue" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Yellow" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Purple" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Orange" MouseDown="Color_Click"/>
+                        <Rectangle Width="20" Height="20" Fill="Gray" MouseDown="Color_Click"/>
+                    </WrapPanel>
+                </GroupBox>
+
+                <GroupBox Header="Статус">
+                    <TextBlock Name="StatusText" Text="Готов к работе"/>
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>
